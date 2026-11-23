@@ -1,0 +1,32 @@
+{
+  "version": "2.7.2.8",
+  "build": "882b648fb405",
+  "compiled_at": "2026-11-22T04:18:02.069751+00:00",
+  "build_input_sha256": "137B126E9B58F55B3179C481092B18EE2744DB31DFE50868C220DCCEC48BA1FE",
+  "input_file_count": 10268,
+  "candidate_manifest_sha256": "44EB8635A1D159F58B09DD724A433EBBE77E8DC6DCE671C5EED74088E444B529",
+  "candidate_static_report_sha256": "9E07F9CFB8F8BF021A7DC57EB5E6CB45A50848B6DB625970680AE08062FBA778",
+  "headless_report_sha256": "AE4553AEE8C563D521779ADE089DB4A4CD9A556811775AE11E2FD07620D76201",
+  "headless_dashboard_cases": 59,
+  "build_preparation_file_count": 12,
+  "candidate_executables": {
+    "ImageArchiver.exe": "6EDDED7C717C660955C33049192972367F1019F276CFE056832D10AFC92626E5",
+    "ImageArchiverGUI.exe": "DE0FF44C7B037AA5ED14BCBA92B33B303584F4BF43E228B263CA5437E7DB4C5D"
+  },
+  "candidate_zip_name": "ImageArchiver-2.7.2.8-candidate-882b648fb405.zip",
+  "candidate_zip_bytes": 30056834,
+  "candidate_zip_sha256": "B4FE33972F343537960A9BA77E9512466B343256EAF9AE67B2D561AC1AF64E09",
+  "verified_zip_members": 1189,
+  "portable_cli_scenario": "four basic commands and five generated text files",
+  "portable_cli_evidence_sha256": "A687941421BBA86541EE685A242D3DD27C609305DBA0EB139FED01114030C85E",
+  "owner_observation": {
+    "date": "2026-11-23",
+    "source": "direct maintainer feedback",
+    "delivery_complete": true,
+    "gui_opening_looked_reasonable": true,
+    "large_image_end_to_end": "pending later field feedback",
+    "topmost_toggle_and_sensor_lifecycle": "no separate signed-off observation in this feedback"
+  },
+  "strict_historical_release_gates": "preserved independently of delivery and later field observations",
+  "public_redistribution": "not authorized or performed by the local archive"
+}

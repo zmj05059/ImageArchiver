@@ -1,0 +1,76 @@
+{
+  "recorded_at": "2026-11-24T00:18:04.666446+08:00",
+  "version": "2.7.2.8",
+  "scope": "relocated source archive, static Windows x64 rebuild and generated text CLI round trip",
+  "archived_original_files": 99,
+  "application_modules": 37,
+  "headless": {
+    "tests": 59,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_seconds": 0.908,
+    "records": [
+      {
+        "role": "passing isolated dashboard regression",
+        "file": "headless-02.xml",
+        "sha256": "806EDA6AFD033CB852E2380DF9DCBD549C47A0AB11E6FA29373BA69D61098369"
+      }
+    ]
+  },
+  "build": {
+    "file_count": 1108,
+    "listed_input_count": 1078,
+    "python": "3.13.5",
+    "pyinstaller": "6.21.0",
+    "profile": {
+      "private_icon": false,
+      "optional_sensor_bundles": []
+    },
+    "receipt": {
+      "path": "rebuild-static-result.json",
+      "sha256": "A1DDEF60EEAA106A02755664991B8978C11B213FF8CDCF5A92BA696106878C03"
+    },
+    "log": {
+      "role": "build and static guard output",
+      "file": "rebuild-01/build.log",
+      "sha256": "1AD9988CF82472A8B35E92EA6D25A84104C50370A4745803427831306E452853"
+    }
+  },
+  "cli": {
+    "commands": 4,
+    "generated_text_files": 5,
+    "source_unchanged": true,
+    "restore_checks": [
+      "relative file names",
+      "length",
+      "SHA-256",
+      "creation time",
+      "mtime",
+      "attributes"
+    ],
+    "receipt": {
+      "path": "rebuild-smoke-result.json",
+      "sha256": "A0FC60093A84C5D93C1A9E1DA889C655FEFFF53906CAFC5492DFE48434D2DB6D"
+    }
+  },
+  "retained_intermediate_checks": [
+    {
+      "role": "original test path prevented collection, original retained and path relocated",
+      "file": "headless-01.xml",
+      "sha256": "098FC400851027C60581F31FC930AF1490E10363D3DE22A380138CF5092D6199"
+    },
+    {
+      "role": "smoke helper environment key case fixed before CLI execution",
+      "directory": "smoke-01"
+    },
+    {
+      "role": "smoke helper learned that archive returns descriptor, while bundle returns its folder",
+      "file": "smoke-02/result.json",
+      "sha256": "617DD5ECDE2AFF38624C072C347F4B8A4C320AE9AD2E2556D68CDF16DE1057BE"
+    }
+  ],
+  "native_gui_executed": false,
+  "sensor_executed": false,
+  "real_image_input": false
+}

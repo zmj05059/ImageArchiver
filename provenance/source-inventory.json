@@ -1,0 +1,705 @@
+{
+  "version": "2.7.2.8",
+  "build": "882b648fb405",
+  "files": [
+    {
+      "path": "hardware_probe/BackgroundHostLifecycle.cs",
+      "bytes": 31042,
+      "sha256": "F4970032794FDE63991B85577562E9C75E91613AE6074720FE3541248E1A500F",
+      "scope": "reviewed native bridge source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/hardware_probe/BackgroundHostLifecycle.cs"
+    },
+    {
+      "path": "hardware_probe/BackgroundHostLifecycleSelfTest.cs",
+      "bytes": 40298,
+      "sha256": "100BBBEED92675213B84CDE34DB30C83C3C4EDF24D62B64468265F92FD5C00C8",
+      "scope": "reviewed native bridge source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/hardware_probe/BackgroundHostLifecycleSelfTest.cs"
+    },
+    {
+      "path": "hardware_probe/CoreTempBackgroundBridge.cs",
+      "bytes": 13141,
+      "sha256": "BC47A21ED11152AB71E4E1F1F6FDF9416CAC1F367F9779C90E25BB6655F07881",
+      "scope": "reviewed native bridge source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/hardware_probe/CoreTempBackgroundBridge.cs"
+    },
+    {
+      "path": "hardware_probe/CoreTempBridge.cs",
+      "bytes": 12164,
+      "sha256": "432F40A985DBB3418F022098D6613D60D11573CFB3B0932594CDE42025690E7E",
+      "scope": "native adapter or historical self-test",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/hardware_probe/CoreTempBridge.cs"
+    },
+    {
+      "path": "hardware_probe/CoreTempBridgeSelfTest.cs",
+      "bytes": 9930,
+      "sha256": "AD59E38D415406E86776D4A6C02DA25A2C295B9079BE701CA3C8CF0DF0424FD8",
+      "scope": "native adapter or historical self-test",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/hardware_probe/CoreTempBridgeSelfTest.cs"
+    },
+    {
+      "path": "hardware_probe/HardwareProbe.cs",
+      "bytes": 13421,
+      "sha256": "49E64C3CA85DC73B56EFA8DB70E6C7B0E4F27AE8EE00302997EBC749C4AC85A2",
+      "scope": "native adapter or historical self-test",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/hardware_probe/HardwareProbe.cs"
+    },
+    {
+      "path": "history/tests/test_app_icon_271.py",
+      "bytes": 4325,
+      "sha256": "F11CC78A19D7946D8DEB7BD2AC0D000C314D60705CF8753A807086362EE95FD8",
+      "scope": "historical private icon and spec test",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_app_icon_271.py"
+    },
+    {
+      "path": "history/tests/test_cpu_monitor.py",
+      "bytes": 12004,
+      "sha256": "0E13C9451150506FAC1780260CB1A3A5C5A984303617D898F13A796819026A93",
+      "scope": "delivered CPU dashboard test source",
+      "original_relative_path": "reports/2.7.2.8/cpu-monitor-20261115/tests/test_cpu_monitor.py"
+    },
+    {
+      "path": "image_archiver_cli.py",
+      "bytes": 95,
+      "sha256": "CF99A352A73EA7CF7F826A184A04823528A74E4A264ABF5C889D51F93ED11537",
+      "scope": "delivered build inputs",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/image_archiver_cli.py"
+    },
+    {
+      "path": "image_archiver_gui.py",
+      "bytes": 94,
+      "sha256": "1EE1623F8711ABC1F3D07EC55F1D9959494E334080218335F35DA7EDC511F803",
+      "scope": "delivered build inputs",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/image_archiver_gui.py"
+    },
+    {
+      "path": "packaging/accept_frozen.py",
+      "bytes": 31679,
+      "sha256": "92BDFB751530C600EBC3173B68DAC9C2B44B676435DAEAD5A465BC5C32617193",
+      "scope": "reference QA tooling; historical contract",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/packaging/accept_frozen.py"
+    },
+    {
+      "path": "packaging/accept_real_dataset.py",
+      "bytes": 29166,
+      "sha256": "0FB1070A2D525C8C09995B84971210290A507CE77B3AC1BD01D14B11AE96EE01",
+      "scope": "reference QA tooling; historical contract",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/packaging/accept_real_dataset.py"
+    },
+    {
+      "path": "packaging/accept_real_dataset_142.py",
+      "bytes": 30505,
+      "sha256": "3DB22B8BAE12BE82D4CAD481A35B521ED5BB1A9ABF893C84CA20E9BB7675F14D",
+      "scope": "reference QA tooling; historical contract",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/packaging/accept_real_dataset_142.py"
+    },
+    {
+      "path": "packaging/benchmark_142.py",
+      "bytes": 57818,
+      "sha256": "D0BAC61E6BE8BD56D7696337A4331F48F7C24F897BD81FC1203EA79E279A9080",
+      "scope": "reference QA tooling; historical contract",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/packaging/benchmark_142.py"
+    },
+    {
+      "path": "packaging/seal_final_release.py",
+      "bytes": 29861,
+      "sha256": "FDF63641F1EEA69C93A9D5D0ECF40047AE26D131CE968B509BFBCD872D5CE54F",
+      "scope": "reference QA tooling; historical contract",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/packaging/seal_final_release.py"
+    },
+    {
+      "path": "packaging/version_info.txt",
+      "bytes": 773,
+      "sha256": "B70E7FC74E4C422F3C1036DF245000ADB49952BE59603638CF1A546270039D33",
+      "scope": "delivered build inputs",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/packaging/version_info.txt"
+    },
+    {
+      "path": "packaging/version_info_gui.txt",
+      "bytes": 786,
+      "sha256": "0C321757D19BE0E46F3FE03BF012BFF0A97C81EEA9080FD4BFD97DC3D0C92091",
+      "scope": "delivered build inputs",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/packaging/version_info_gui.txt"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 581,
+      "sha256": "79490CD67041DDFEB00F0BE1F12A16EFFFC878BC2741A8D782368A6B838B9771",
+      "scope": "delivered build inputs",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/pyproject.toml"
+    },
+    {
+      "path": "requirements-build.txt",
+      "bytes": 63,
+      "sha256": "C300A6995C4797B0810A1CDA860150D7812BB49B2B7E8DAD65C98A4371ED6076",
+      "scope": "delivered build inputs",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/requirements-build.txt"
+    },
+    {
+      "path": "src/image_archiver/__init__.py",
+      "bytes": 88,
+      "sha256": "444C4D922F5C30163E175D5C4E11ABA4588A64FC4FC9910ED6628EE144B773E5",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/__init__.py"
+    },
+    {
+      "path": "src/image_archiver/__main__.py",
+      "bytes": 81,
+      "sha256": "2CDD23D4F5CD6C3B3E4CB690AD16D560637767B9CA5B2A3CF129FCC0A5EBC82B",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/__main__.py"
+    },
+    {
+      "path": "src/image_archiver/app_icon.py",
+      "bytes": 823,
+      "sha256": "E807CEDFC651C527FCB3C23BD94357D29A1220013D056D7653AF79E4C1CFCA91",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/app_icon.py"
+    },
+    {
+      "path": "src/image_archiver/archive_api.py",
+      "bytes": 18413,
+      "sha256": "0D8937EDC7239E58022E43DB0864E73626AEBA934B625ECA523BEA1C4EDA8AAA",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/archive_api.py"
+    },
+    {
+      "path": "src/image_archiver/atomic_json.py",
+      "bytes": 3962,
+      "sha256": "240EBA1D1D4FBF25D87C67C5A20282F17F853F9F6AA0106514A7CE62948CF56E",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/atomic_json.py"
+    },
+    {
+      "path": "src/image_archiver/background_sensor.py",
+      "bytes": 14913,
+      "sha256": "9E0B05CCF224B6F205758B582C22EFD0083958A65A16E0DCB5EAEA9A4DFE2156",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/background_sensor.py"
+    },
+    {
+      "path": "src/image_archiver/block_scheduler.py",
+      "bytes": 8818,
+      "sha256": "AC39123E5EF6B9A7C7A935562FB3753112BC7B2271F88B62A18DC6E42B0E89CF",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/block_scheduler.py"
+    },
+    {
+      "path": "src/image_archiver/cache_dialog.py",
+      "bytes": 10332,
+      "sha256": "6CFF170C4FB8D6B25E4CB929558E34AFEDCD184D5F684E63CAFBF67500D8FB7F",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/cache_dialog.py"
+    },
+    {
+      "path": "src/image_archiver/chunked.py",
+      "bytes": 75189,
+      "sha256": "6F9F193B4D0211D148496216C9B2F44AEE1D2CE21D9D23EE33959E96CD89A1F0",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/chunked.py"
+    },
+    {
+      "path": "src/image_archiver/cli.py",
+      "bytes": 21272,
+      "sha256": "4CE164BA378ED52DCD304277B0C41D5FE1D11F7D14C07866E3C3643D96B09B6A",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/cli.py"
+    },
+    {
+      "path": "src/image_archiver/constants.py",
+      "bytes": 549,
+      "sha256": "9E8B6E3FA733EE2043E36EC29E1B85D86CC99FBCC6712F0B48EBFB9112934EF2",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/constants.py"
+    },
+    {
+      "path": "src/image_archiver/coretemp.py",
+      "bytes": 13864,
+      "sha256": "BCEECE09F9479C662906521D1F35B77141F91F8173D075C38AF4C33F2FB28693",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/coretemp.py"
+    },
+    {
+      "path": "src/image_archiver/coretemp_plugin.py",
+      "bytes": 26035,
+      "sha256": "CAFAD87EFE158F70ACEAEF7AFE19C63D68ACEEFFD42AF927B1F434C30059F0BD",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/coretemp_plugin.py"
+    },
+    {
+      "path": "src/image_archiver/cpu_monitor.py",
+      "bytes": 18149,
+      "sha256": "CC267982FADAC616DE3CE1002C795F2F45B7012CF1306E56D79B3A04500CF1F3",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/cpu_monitor.py"
+    },
+    {
+      "path": "src/image_archiver/errors.py",
+      "bytes": 638,
+      "sha256": "32A9047FE9F2BA75D2FE0829D5F4F6E2D7F8A5283E12BB907B4CB705FFFAE408",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/errors.py"
+    },
+    {
+      "path": "src/image_archiver/gui.py",
+      "bytes": 73201,
+      "sha256": "962CEFEE84B23A848F24B5A22FF61B892CA822814A12EEDFD974D750CFDCF300",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/gui.py"
+    },
+    {
+      "path": "src/image_archiver/gui_session.py",
+      "bytes": 6581,
+      "sha256": "3E35A660FA5C759153FB6935B18DDA6B864B107E1B0EFE0BE0E0BD8D969D597C",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/gui_session.py"
+    },
+    {
+      "path": "src/image_archiver/hardware.py",
+      "bytes": 23792,
+      "sha256": "00C15A15EEFFADB5DF344D5D191206EC53CAD38D07BDBC9FE697A1D6B7223716",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/hardware.py"
+    },
+    {
+      "path": "src/image_archiver/help_text.py",
+      "bytes": 9895,
+      "sha256": "7A50731C01AF0FFA36A4F6341BBF4F3B416044592ED5B185294636B1E6FF835E",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/help_text.py"
+    },
+    {
+      "path": "src/image_archiver/inventory.py",
+      "bytes": 15731,
+      "sha256": "DE13EEDEA5CB06039483464BC662FF28E506F0CEC1147E581C9732B3A4A3CDCD",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/inventory.py"
+    },
+    {
+      "path": "src/image_archiver/manifest.py",
+      "bytes": 11759,
+      "sha256": "E30B2DF30DB465FBCFFDD66A9D2E720EE8EAC73F302DC85517E4E3F1397A1ABB",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/manifest.py"
+    },
+    {
+      "path": "src/image_archiver/ntfs.py",
+      "bytes": 9351,
+      "sha256": "5B52B728D5F4A5C5594EE3FAE32517091702F25957A88910D5D6B8F2E6F255D2",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/ntfs.py"
+    },
+    {
+      "path": "src/image_archiver/operation.py",
+      "bytes": 4141,
+      "sha256": "D9D6633E79FDFAE176C8017D796DE55D2A5ECDB3169366A0F3C5992582F748AD",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/operation.py"
+    },
+    {
+      "path": "src/image_archiver/operation_leases.py",
+      "bytes": 17129,
+      "sha256": "25DC4CE89B208C777F93C0133E216C6163ED02BDE714B296E2E0BB7BF387EDD3",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/operation_leases.py"
+    },
+    {
+      "path": "src/image_archiver/paths.py",
+      "bytes": 2578,
+      "sha256": "A9DB4812F59422D222A3B72A610933890E7E5CC38C3D80AAF4A0EE58905687FA",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/paths.py"
+    },
+    {
+      "path": "src/image_archiver/performance.py",
+      "bytes": 16743,
+      "sha256": "DC75EB4C48874B2A50C6EB6057D46F848BD143F410DD2A7DFC8ADEA0B1178A3D",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/performance.py"
+    },
+    {
+      "path": "src/image_archiver/pipeline.py",
+      "bytes": 69116,
+      "sha256": "B61AB7ECF2821C6CCAC014EC8ED6A4EC29BC5855C86A3643DBA06AB9C2B2061A",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/pipeline.py"
+    },
+    {
+      "path": "src/image_archiver/resource_mode.py",
+      "bytes": 7252,
+      "sha256": "C811FD4593F5D103695FA2113A0C789E237457106049C972C09863D0EB6B73E8",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/resource_mode.py"
+    },
+    {
+      "path": "src/image_archiver/runner.py",
+      "bytes": 13072,
+      "sha256": "D06F7193E0FA8F220DA45251035935C1DFF8202C2F57F7AD75C23015F65F0143",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/runner.py"
+    },
+    {
+      "path": "src/image_archiver/safe_tar.py",
+      "bytes": 2474,
+      "sha256": "8A0B283501B987258EA656A3D66F226E40E40F089CB8B1CF7B2DA5D9DE9D6AAE",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/safe_tar.py"
+    },
+    {
+      "path": "src/image_archiver/sensor_broker.py",
+      "bytes": 17999,
+      "sha256": "C3B95ACFDEAD25251EBC7176EDB7AE52C4E3ACEE88DB718A7386B8715B646FDF",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/sensor_broker.py"
+    },
+    {
+      "path": "src/image_archiver/sensor_elevation.py",
+      "bytes": 9790,
+      "sha256": "DD07BBDB4965CF2F47CC9A18BDCBB79380C2C55189D254420B153280C1B4A858",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/sensor_elevation.py"
+    },
+    {
+      "path": "src/image_archiver/similarity.py",
+      "bytes": 13481,
+      "sha256": "4A07C36B184108F897DA962095DA0C9225A1D10B2E8E477C24E3A0183896CDD4",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/similarity.py"
+    },
+    {
+      "path": "src/image_archiver/storage.py",
+      "bytes": 4149,
+      "sha256": "9FBA84A2CC4C84855D8D8566BA9411787D64C5AB820E2D497E4F637CDC68BC8B",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/storage.py"
+    },
+    {
+      "path": "src/image_archiver/tools.py",
+      "bytes": 8089,
+      "sha256": "A71BE6C9BDA3DF930E2A5130885DAE6A7CA46F54B05411264AA84C3B5E3C9547",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/tools.py"
+    },
+    {
+      "path": "src/image_archiver/util.py",
+      "bytes": 7450,
+      "sha256": "A71117CAE0F3006090BE0B82EE7CA16CCB19E21F74D59CEB4776F8162DB9D5EC",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/util.py"
+    },
+    {
+      "path": "src/image_archiver/volumes.py",
+      "bytes": 22443,
+      "sha256": "68DCEB3020D00D18CCEA4820B6B2B91CE3DEDDC0DA4AC466292551A4BAEC537B",
+      "scope": "delivered Python source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/src/image_archiver/volumes.py"
+    },
+    {
+      "path": "tests/conftest.py",
+      "bytes": 953,
+      "sha256": "002BEC419618F002E35569C718AE7AEC5EC5A4AF9BC5CA1D19D1248D928CA358",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/conftest.py"
+    },
+    {
+      "path": "tests/test_acceptance_harness_142.py",
+      "bytes": 2615,
+      "sha256": "1AB083BD3AA1D81ACAEDC2C0BD1E7BF43197ECD45E520D49FCF760A2CD8A8259",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_acceptance_harness_142.py"
+    },
+    {
+      "path": "tests/test_atomic_json.py",
+      "bytes": 5648,
+      "sha256": "458CD453DCEB51A05EF13CD0505D76B95C81668DCB37487DA8CD5D52A7C22388",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_atomic_json.py"
+    },
+    {
+      "path": "tests/test_background_sensor.py",
+      "bytes": 12308,
+      "sha256": "817E4C693BB943D5BADD6D58B31E37C0A5143E7350411A61646230DDDA1C7056",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_background_sensor.py"
+    },
+    {
+      "path": "tests/test_benchmark_harness_142.py",
+      "bytes": 22921,
+      "sha256": "4F730CF5765B02D42E7CAA9A4E8B52F9BC4F3BFA47C17D498B63701602B276E2",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_benchmark_harness_142.py"
+    },
+    {
+      "path": "tests/test_benchmark_harness_27.py",
+      "bytes": 14945,
+      "sha256": "BE7210F20D0B335FD85D67D15474429E7B80D53FB4F38F433F7E839968F31F0B",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_benchmark_harness_27.py"
+    },
+    {
+      "path": "tests/test_blocks_141.py",
+      "bytes": 11900,
+      "sha256": "EA88998E45A46AEE436184477D431011661497099EA2BC47D55AA8D7A61BD9D8",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_blocks_141.py"
+    },
+    {
+      "path": "tests/test_cache_dialog.py",
+      "bytes": 3447,
+      "sha256": "ECCE42D2B9710A0DB7662E3A9C84F481A8A465835F02879F44FA670A5292116A",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_cache_dialog.py"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "bytes": 1899,
+      "sha256": "328B90F80497D40099E014EFD9955759209E60FCDB0242D00DB835AD03A75AE5",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_cli.py"
+    },
+    {
+      "path": "tests/test_coretemp_142.py",
+      "bytes": 13555,
+      "sha256": "0D0FD6A344CC9E113F42E8132B1B9367203D9328C06C3014C34B6E4F2A250CA1",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_coretemp_142.py"
+    },
+    {
+      "path": "tests/test_coretemp_plugin_271.py",
+      "bytes": 8922,
+      "sha256": "20B6C7506A5F1F3AF4968B7CDDA578E60A2EEE6C1F2069C4AF5E0C26A23520A0",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_coretemp_plugin_271.py"
+    },
+    {
+      "path": "tests/test_coretemp_startup_271.py",
+      "bytes": 20318,
+      "sha256": "8CDED6C291977EB77C5E8C488978D84B82024F5907584B26661FF2FA69EDE6A6",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_coretemp_startup_271.py"
+    },
+    {
+      "path": "tests/test_final_sealing.py",
+      "bytes": 25504,
+      "sha256": "1D93E454E657587B614CC2B6AD604CDF4ED21BE9BF9EBCD4DF47EC62647355EB",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_final_sealing.py"
+    },
+    {
+      "path": "tests/test_frozen_27.py",
+      "bytes": 4674,
+      "sha256": "8565562DD6BB849821CB09F9B0508A6AF39FF121392F522D58888925EBC3E20F",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_frozen_27.py"
+    },
+    {
+      "path": "tests/test_gui.py",
+      "bytes": 923,
+      "sha256": "B9ADF92269F13EA438DDB4FD1BF05C01AAF1371007530DC271D3083AB4F3AC67",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_gui.py"
+    },
+    {
+      "path": "tests/test_gui_reliability.py",
+      "bytes": 2872,
+      "sha256": "C93A5D3A456BF9F6A646F0B1B6CC3FCEA4AFEC5D9871CE6674EEB18768BC4D8F",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_gui_reliability.py"
+    },
+    {
+      "path": "tests/test_gui_sensor_status.py",
+      "bytes": 12047,
+      "sha256": "71300335DE6E69AC0830141BDCAF825FB44E1FDDA60E4DFBFEBFBFB997709BEB",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_gui_sensor_status.py"
+    },
+    {
+      "path": "tests/test_gui_session_isolation.py",
+      "bytes": 10352,
+      "sha256": "133B8E74668B78EEF9BCEE39184A7AC0D192FD28D532F82B19D21CF66089FC6D",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_gui_session_isolation.py"
+    },
+    {
+      "path": "tests/test_hardware.py",
+      "bytes": 10169,
+      "sha256": "4CB8D6CDD4139F86C44000D8F87D557C4031EEA58600929AACEA4A5A656C0B9F",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_hardware.py"
+    },
+    {
+      "path": "tests/test_hardware_cli_271.py",
+      "bytes": 9651,
+      "sha256": "8191E7629387B8CA04DB73992B1268A5FF8B676DB799E17D8BE197E63BCB5D37",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_hardware_cli_271.py"
+    },
+    {
+      "path": "tests/test_integration.py",
+      "bytes": 8590,
+      "sha256": "4560CB3FB51F747BCA35E903DF9EEE80E03FEA3502391C0AAE4EFE5168823E04",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_integration.py"
+    },
+    {
+      "path": "tests/test_inventory_paths.py",
+      "bytes": 8894,
+      "sha256": "B21DDAA670580A62CD503330CCE831BF9EAB180B5C42B42BB97AFAC8135130C7",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_inventory_paths.py"
+    },
+    {
+      "path": "tests/test_legacy_resume_141.py",
+      "bytes": 9750,
+      "sha256": "6C2AA0F194F910CF20E6125E58BFD2E4DF63BD553D0F4B1AE3DB3BDD2D907FFD",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_legacy_resume_141.py"
+    },
+    {
+      "path": "tests/test_manifest.py",
+      "bytes": 1211,
+      "sha256": "9AC29F077E1636AC8B63490BF2E491AFCB4ABBC313A371277ABC92BC56B4B740",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_manifest.py"
+    },
+    {
+      "path": "tests/test_monitor_integration.py",
+      "bytes": 5280,
+      "sha256": "BE6E5C56BD123305D74469E58438FBB3CBA19DB39ABED80324DCF93211DAD7E3",
+      "scope": "delivered CPU dashboard test source",
+      "original_relative_path": "reports/2.7.2.8/cpu-monitor-20261115/tests/test_monitor_integration.py"
+    },
+    {
+      "path": "tests/test_operation_leases.py",
+      "bytes": 31339,
+      "sha256": "A6FCFD84A31DB245053869FCA338A04F853D7CBC4AF637F09D215571187522D0",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_operation_leases.py"
+    },
+    {
+      "path": "tests/test_operation_resource_27.py",
+      "bytes": 4802,
+      "sha256": "2F62A0231FF63121E11C9AD1489520772807CE365769C53A274ED1E508670217",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_operation_resource_27.py"
+    },
+    {
+      "path": "tests/test_parallel_142.py",
+      "bytes": 17411,
+      "sha256": "9623CB92FC353559577AD568054E4E7D00505D692B5F54C41118689A725BFF5A",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_parallel_142.py"
+    },
+    {
+      "path": "tests/test_performance.py",
+      "bytes": 4237,
+      "sha256": "B51D7DDF27C94B6DDF8E7B64D5068269ABCCD0F8FAB04CEC22022E215181D6AC",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_performance.py"
+    },
+    {
+      "path": "tests/test_real_acceptance_142.py",
+      "bytes": 21009,
+      "sha256": "B837F9A0ED3534272150E0349E460FCEA94CB810AC6E4ABDE327BBCE1DBCC5DE",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_real_acceptance_142.py"
+    },
+    {
+      "path": "tests/test_real_acceptance_driver.py",
+      "bytes": 11572,
+      "sha256": "A83BA3F2A4102775AF3B8AD589FD0F2845783CEDA1A7CBCE91EE32BA190C7571",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_real_acceptance_driver.py"
+    },
+    {
+      "path": "tests/test_resource_mode_27.py",
+      "bytes": 16984,
+      "sha256": "BB36780C0BE974F6A67D8F80C68B1BFA27E8CF93C1574C6C5C5FC0421C2775C4",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_resource_mode_27.py"
+    },
+    {
+      "path": "tests/test_runner_reliability.py",
+      "bytes": 1711,
+      "sha256": "B38F9FCA8BC9DC8471D5EB508F2769FAE42A35AA2FDC00231380082ABDC80D14",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_runner_reliability.py"
+    },
+    {
+      "path": "tests/test_safe_tar.py",
+      "bytes": 1355,
+      "sha256": "C99264CB456BE658B9090DBE2725BA0AE5706AE9703DCC5F965AC061060DA34B",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_safe_tar.py"
+    },
+    {
+      "path": "tests/test_sensor_elevation.py",
+      "bytes": 9413,
+      "sha256": "D98D57968442DF3E33E0405FAFE19C4B05D903D46166F86847B33AC766270007",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_sensor_elevation.py"
+    },
+    {
+      "path": "tests/test_sensor_reader_recovery.py",
+      "bytes": 7435,
+      "sha256": "65CA2A772B083EABCE8B57E36DF70566974A72D22C427EF274E2419DF2864F77",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_sensor_reader_recovery.py"
+    },
+    {
+      "path": "tests/test_sensor_recovery.py",
+      "bytes": 22657,
+      "sha256": "67ED94D94E4784E126C5172F338657BB565315A84B6B788DDE1B928A9E7612F5",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_sensor_recovery.py"
+    },
+    {
+      "path": "tests/test_similarity.py",
+      "bytes": 5658,
+      "sha256": "6BF9E52B29B22AD7237D5468560F68F3FC28D8FCE5C98867D73DB19866AFEB56",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_similarity.py"
+    },
+    {
+      "path": "tests/test_tools_reliability.py",
+      "bytes": 895,
+      "sha256": "F8DD5A6B48F7090B9B68FCA3B49CB9CED0C763962D9CF0C3D662D395F6B9168B",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_tools_reliability.py"
+    },
+    {
+      "path": "tests/test_ui_options_142.py",
+      "bytes": 5658,
+      "sha256": "4F32011BA45CF1660562C397BF5BECC4DC5D69AD21A99C6DC709CD67EF1BAEA4",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_ui_options_142.py"
+    },
+    {
+      "path": "tests/test_ui_options_27.py",
+      "bytes": 13787,
+      "sha256": "170EAB76ED152F5AC2211432F8D987FF6D3E8613F24A1706DA95C9D9A75EAEA1",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_ui_options_27.py"
+    },
+    {
+      "path": "tests/test_volumes_safety.py",
+      "bytes": 8549,
+      "sha256": "556904623D4056B673993D414102061C2C4B0EDE5D98DE5695D7538632F2D67F",
+      "scope": "preserved test source",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/variants/cpu-monitor-2.7.2.8-20261115/tests/test_volumes_safety.py"
+    },
+    {
+      "path": "tools/tools.lock.json",
+      "bytes": 612,
+      "sha256": "E375E375CD96E032DA83138F81ACA9B3FCAC25506CB64DD77B215A80F51641BF",
+      "scope": "delivered compression backend lock",
+      "original_relative_path": "workspaces/sensor-recovery-20261101-a66215c2/tools/tools.lock.json"
+    }
+  ],
+  "portable_test": {
+    "path": "tests/test_cpu_monitor.py",
+    "from": "history/tests/test_cpu_monitor.py",
+    "sha256": "1B1E5BC6B3CC5A57F052F6440588F85529CB99274B2C7B15EBD03263C9F189AE",
+    "change": "Only use the current repository root and the relative path to cpu_monitor.py"
+  }
+}

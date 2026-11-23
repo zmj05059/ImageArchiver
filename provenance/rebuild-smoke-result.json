@@ -1,0 +1,72 @@
+{
+  "version": "2.7.2.8",
+  "scope": "new portable rebuild, ordinary CLI and generated text only",
+  "cli_sha256": "5B25D4EA764D4C037121039762415D3FC0B3828DBCBF9D0299306C33FD7DBF48",
+  "static_receipt_sha256": "A1DDEF60EEAA106A02755664991B8978C11B213FF8CDCF5A92BA696106878C03",
+  "commands": [
+    {
+      "step": "01-version",
+      "exit_code": 0,
+      "stdout_sha256": "0FE3436AA79C9A0F56F9F6D7D994F82A2224FB54B4BE2EA61D5A832F67FA45A3",
+      "stderr_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "step": "02-pack",
+      "exit_code": 0,
+      "stdout_sha256": "B770EE330384CDA5A48AC9FE025BFED26866CDABB1DA347E56D0A11AC241706F",
+      "stderr_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "step": "03-verify",
+      "exit_code": 0,
+      "stdout_sha256": "F4C09AE4ED9E9F1304444D262DAFCE6EDB3D1B3477EBE4D2F76815D1E47316C0",
+      "stderr_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "step": "04-restore",
+      "exit_code": 0,
+      "stdout_sha256": "BA32D85E1F7555009EC8CB55EE2FAB12E58D52C221072555E7A6097562FA3D84",
+      "stderr_sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    }
+  ],
+  "passed": true,
+  "restored_files": {
+    "样本 1.txt": {
+      "sha256": "E229FDF741AFFED06AB72016B3E5EAA052A5678EB26CEF74F496EA04C0785135",
+      "size": 720,
+      "creation_ns": 1795449910988231000,
+      "mtime_ns": 1700000000000000000,
+      "attributes": 32
+    },
+    "样本 2.txt": {
+      "sha256": "18A784A9388C87E200CF8F3FD1CB4D75863E65EE9EE82E13AA92DB79E5114F6D",
+      "size": 750,
+      "creation_ns": 1795449910989757900,
+      "mtime_ns": 1700000001000000000,
+      "attributes": 32
+    },
+    "样本 3.txt": {
+      "sha256": "E3285BCD82455D2A373E90C66CEC8A18A5C924ABD273D359118F11418C8118DF",
+      "size": 780,
+      "creation_ns": 1795449910990766800,
+      "mtime_ns": 1700000002000000000,
+      "attributes": 32
+    },
+    "样本 4.txt": {
+      "sha256": "106C9D0E76EBF912B2BDC1D1DA7B4E4998B564AAA31685920B73762F2368DB4B",
+      "size": 810,
+      "creation_ns": 1795449910997910600,
+      "mtime_ns": 1700000003000000000,
+      "attributes": 32
+    },
+    "样本 5.txt": {
+      "sha256": "5E6FE4553FFD7352847184B7A3FDC751AEBC44C85D464920A798AC6A57460A12",
+      "size": 840,
+      "creation_ns": 1795449910998919400,
+      "mtime_ns": 1700000004000000000,
+      "attributes": 32
+    }
+  },
+  "source_unchanged": true,
+  "metadata_warnings": []
+}

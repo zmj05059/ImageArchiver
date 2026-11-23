@@ -1,0 +1,21 @@
+{
+  "lock_version": 1,
+  "tools": {
+    "seven_zip": {
+      "version": "26.02",
+      "architecture": "x64",
+      "sha256": "83967F1B02B43C4EFEDA302795722C809E0E81B8307DE73558D10484D5676A7D",
+      "dll_sha256": "69FD4DF057985C40E510E2FAC182881C7F85E90AA13EC703F763A8FDB2CE61F8"
+    },
+    "precomp": {
+      "version": "0.4.8",
+      "architecture": "x64",
+      "sha256": "58045DFBE8EB137DE53DD0D886B71D5E5E373E435E6C3E832E58008FB894D65D"
+    },
+    "srep": {
+      "version": "3.2",
+      "architecture": "x64",
+      "sha256": "826297EFCBACB0FE7A1877C854C27B2A43A4639C5C114C314E581D246751B5AB"
+    }
+  }
+}
