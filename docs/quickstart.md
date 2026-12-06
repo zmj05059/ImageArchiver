@@ -35,7 +35,7 @@ $cli = (Resolve-Path -LiteralPath '.\.venv\Scripts\image-archiver.exe').Path
 
 ## 2. 用五个生成文件确认读写链路
 
-将 `E:\IA-Smoke` 换成有空余空间、可写的 ASCII 路径。示例为每次试跑生成独立子目录。每步检查退出码。异常时保留试跑的目录与日志。
+将 `E:\IA-Smoke` 换成有空余空间、可写且较短的 ASCII 路径。工作目录内还会创建多层临时路径。如果归档在逆向校验阶段报告无法创建 `reverse\logs` 下的日志，请保留失败作业，改用更短的工作目录和新归档路径，用同一生成样本重试。示例为每次试跑生成独立子目录。每步检查退出码。异常时保留试跑的目录与日志。
 
 ~~~powershell
 $root = Join-Path 'E:\IA-Smoke' ([guid]::NewGuid().ToString('N'))

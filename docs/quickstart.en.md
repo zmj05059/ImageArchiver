@@ -35,7 +35,7 @@ Expect `ImageArchiver 2.7.2.8`. For the GUI use `& $py image_archiver_gui.py` fr
 
 ## 2. Create a five-file sample and run preflight
 
-Choose a writable ASCII work path on a drive with adequate free space. Each run creates a unique directory. Keep its output and logs if a command fails.
+Choose a short, writable ASCII work path on a drive with adequate free space. The archiver adds several levels of temporary directories. If packing reports a missing log under `reverse\logs` during reverse verification, retain the failed job and retry the same generated sample with a shorter work path and a fresh archive target. Each run creates a unique directory. Keep its output and logs if a command fails.
 
 ~~~powershell
 $root = Join-Path 'E:\IA-Smoke' ([guid]::NewGuid().ToString('N'))
