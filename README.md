@@ -1,5 +1,7 @@
 # ImageArchiver
 
+**简体中文** · [English](README.en.md)
+
 ImageArchiver 是一款用于 Windows x64 的无损冷归档工具，适合需要长期保存和定期验证的照片、视频与文件目录。它将输入拆成可独立校验的数据块，记录恢复所需的路径、长度和 SHA-256。归档中断后可以从已提交的块续作；取回时可以逐块解码，再将恢复目录与原件独立比对。
 
 [快速上手](docs/quickstart.md) · [构建说明](docs/build.md) · [生产运维手册](docs/operations/index.md) · [维护与贡献](CONTRIBUTING.md) · [版本日志](CHANGELOG.md)

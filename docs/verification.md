@@ -1,5 +1,7 @@
 # 测试、证据与实机验收
 
+**简体中文** · [English](verification.en.md)
+
 把每项结果绑定到实际源码或 EXE、真实的用例和数据范围。用例结果不跨候选相加。当前仓库保存对应 2.7.2.8 交付的[精确源码清单](../provenance/source-inventory.json)、[交付记录](../provenance/delivery-2.7.2.8.json)与[本地重建收据](../provenance/rebuild-verification.json)。
 
 ## 在隔离环境重复检查

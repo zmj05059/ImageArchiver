@@ -1,5 +1,7 @@
 # 第三方组件记录
 
+**简体中文** · [English](THIRD_PARTY_NOTICES.en.md)
+
 此仓库只交付源码与资料。可选的本地二进制构建会使用操作者显式提供的工具。工具的文件身份以 [tools.lock.json](tools/tools.lock.json) 为准；兼容的新版本在更新锁之前也要独立复核。
 
 | 组件 | 冻结基线中的版本 / 用途 | 记录及上游 |

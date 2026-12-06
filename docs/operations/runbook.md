@@ -1,5 +1,7 @@
 # 日常操作手册
 
+**简体中文** · [English](runbook.en.md)
+
 以下命令在普通 PowerShell 执行。示例路径换成现场的独立源、缓存、交付和恢复目录。执行每一步后检查退出码，异常时转[故障恢复](recovery.md)。
 
 ~~~powershell

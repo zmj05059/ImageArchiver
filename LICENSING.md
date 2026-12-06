@@ -1,5 +1,7 @@
 # 许可与分发范围
 
+**简体中文** · [English](LICENSING.en.md)
+
 本仓库用于公开查阅与维护 ImageArchiver 源码。项目目前尚未指定开源许可证。复制、修改或再分发项目代码前，请向权利人确认适用授权。历史交付收据记录的是当时本地归档的范围。GitHub 对存储库许可文件有单独说明。 [GitHub Docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
 
 | 内容 | 本目录保存 | 分发说明 |

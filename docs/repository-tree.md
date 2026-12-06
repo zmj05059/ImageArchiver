@@ -1,8 +1,10 @@
 # 源码与构建目录树
 
+**简体中文** · [English](repository-tree.en.md)
+
 ## 本地源码仓库
 
-下面列出归档时实际保存的文件。Git 元数据独立于资料树。
+下面列出归档时实际保存的文件。当前维护分支还为每页文档提供对应的 .en.md 英文版。可用 git ls-files 查看当前完整列表。
 
 ~~~text
 ImageArchiver/

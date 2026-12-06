@@ -1,5 +1,7 @@
 # 架构与归档格式
 
+**简体中文** · [English](architecture.en.md)
+
 ## 从输入到可交付归档
 
 ~~~text
