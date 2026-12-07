@@ -43,7 +43,8 @@ jobs:
         with:
           python-version: '3.13'
       - name: Install the pinned test and runtime packages
-        run: python -m pip install --only-binary=:all: -r .github/requirements.txt
+        run: |
+          python -m pip install --only-binary=:all: -r .github/requirements.txt
       - name: Exercise the presenter with generated readings
         shell: pwsh
         run: |
