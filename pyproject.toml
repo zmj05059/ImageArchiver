@@ -7,7 +7,7 @@ name = "image-archiver"
 version = "2.7.2.8"
 description = "Production-oriented lossless cold archiver using TAR, Precomp, SREP and 7-Zip"
 requires-python = ">=3.11"
-dependencies = ["Pillow==12.3.0", "psutil==7.2.2"]
+dependencies = ["Pillow==13.0.0", "psutil==7.2.2"]
 
 [project.scripts]
 image-archiver = "image_archiver.cli:main"
