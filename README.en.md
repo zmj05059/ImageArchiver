@@ -4,7 +4,9 @@
 
 ImageArchiver is a lossless cold-archive tool for Windows x64. It records relative paths, byte lengths and SHA-256 hashes so you can restore a directory of photos, videos or other files and compare the result with the originals. Large jobs are divided into independently verified blocks. After an interruption, packing can resume from blocks already committed to disk.
 
-[Quick start](docs/quickstart.en.md) · [Build from source](docs/build.en.md) · [Operations handbook](docs/operations/index.en.md) · [Maintainer guide](CONTRIBUTING.en.md) · [Changelog](CHANGELOG.en.md)
+[Quick start](docs/quickstart.en.md) · [Build from source](docs/build.en.md) · [Operations handbook](docs/operations/index.en.md) · [Documentation index](docs/index.en.md) · [Security reports](SECURITY.en.md)
+
+**Get 2.7.2.8** from the [release and source downloads](https://github.com/zmj05059/ImageArchiver/releases/tag/v2.7.2.8). The source archive includes tests, build scripts and bilingual manuals. If you have the original Windows ZIP, compare its SHA-256 with the [delivery receipt](provenance/delivery-2.7.2.8.json). To produce your own executables, follow the [Windows build guide](docs/build.en.md). See [licensing and distribution](LICENSING.en.md) for the terms covering the project and its third-party components.
 
 ## Choose a starting point
 
@@ -19,6 +21,8 @@ ImageArchiver is a lossless cold-archive tool for Windows x64. It records relati
 ## Run from source
 
 Use an ordinary PowerShell session on Windows x64. The reference environment used Python 3.13.5 with Tcl/Tk 8.6.
+
+These commands reproduce the historical dependency set. The Pillow version locked in 2.7.2.8 has critical security advisories. Keep visual similarity ordering off for images of unknown origin. Before production deployment, check the [dependency advisories, mitigation and upgrade evidence](SECURITY.en.md).
 
 ```powershell
 git clone https://github.com/zmj05059/ImageArchiver.git
@@ -36,6 +40,8 @@ The expected response is `ImageArchiver 2.7.2.8`. Before your first archive, sup
 
 Build `882b648fb405` was produced on November 22, 2026. On November 23 the maintainer confirmed delivery and reported that the GUI opened as expected. The delivered CLI passed a full archive/verify/restore exercise with five generated files. A larger real-photo workload is pending. The delivery record identifies the CLI, GUI and original Windows ZIP by SHA-256 and links the result to its inventory. [Delivery record](provenance/delivery-2.7.2.8.json) · [File inventory](provenance/candidate-files.json) · [Verification coverage](docs/verification.en.md)
 
-The repository contains application and bridge sources, tests, build tools and operations documentation. The archived source baseline is tagged `archive-2.7.2.8`. The original Windows ZIP includes separately distributed components. Its inventory and hashes are provided here; the default source rebuild uses a generic icon, with the sensor components supplied separately. [Licensing](LICENSING.en.md) · [Third-party notices](THIRD_PARTY_NOTICES.en.md)
+The source delivery baseline is tagged `archive-2.7.2.8`. The public `v2.7.2.8` tag also includes maintenance documentation and repository checks. The default source rebuild uses a generic icon. Optional sensor components are supplied separately. [Changelog](CHANGELOG.en.md) · [Third-party notices](THIRD_PARTY_NOTICES.en.md)
 
-To report an issue, include the version, steps, expected result and a redacted error message. For a change to the format or restore path, include an older archive readback, per-file comparison and rollback procedure. [Contributing](CONTRIBUTING.en.md) · [Project history](docs/history.en.md)
+## Participate
+
+For a large-image field report, record the input size, peak memory, elapsed time and per-file restore comparison from the same run. File routine issues with a redacted excerpt. Use the private channel for potential data disclosure, writes outside the restore directory or unexpected elevation. [File a field report](https://github.com/zmj05059/ImageArchiver/issues/new/choose) · [Security policy](SECURITY.en.md) · [Contributing](CONTRIBUTING.en.md) · [Project history](docs/history.en.md)

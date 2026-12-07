@@ -2,6 +2,10 @@
 
 [简体中文](CHANGELOG.md) · **English**
 
+## December 7, 2026 · Public source archive for 2.7.2.8
+
+The public repository provides versioned source, build tools, bilingual operations manuals and delivery receipts. Repository updates add private vulnerability reporting, dependency update review, branch and release-tag protection, documentation checks and Windows headless regressions. Application sources match the November delivery. [Security policy](SECURITY.en.md) · [Maintainer guide](CONTRIBUTING.en.md)
+
 Dates use Beijing time. Application and archive-format versions are tracked separately. Historical test results belong to their identified build and dataset.
 
 | Version | Changes and evidence |

@@ -1,0 +1,58 @@
+name: Repository checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  documentation:
+    name: Bilingual guides and delivery baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Validate language switches and local links
+        run: python3 -I -B .github/scripts/check_docs.py
+      - name: Verify the original source at its archived commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline=0cfbc5ef0a73ea15b52ed5d89006548247969a89
+          test "$(git rev-parse 'refs/tags/archive-2.7.2.8^{commit}')" = "$baseline"
+          mkdir "$RUNNER_TEMP/ia-baseline"
+          git archive "$baseline" | tar -x -C "$RUNNER_TEMP/ia-baseline"
+          python3 -I -B "$RUNNER_TEMP/ia-baseline/provenance/verify_source.py"
+  windows:
+    name: Windows dashboard and generated images
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.13'
+      - name: Install the pinned test and runtime packages
+        run: python -m pip install --only-binary=:all: -r .github/requirements.txt
+      - name: Exercise the presenter with generated readings
+        shell: pwsh
+        run: |
+          python -I -B packaging/check_dashboard.py --temp "$env:RUNNER_TEMP/ia-pytest" --report "$env:RUNNER_TEMP/ia-dashboard.xml"
+      - name: Check similarity ordering with generated images
+        shell: pwsh
+        env:
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          $env:PYTHONPATH = (Resolve-Path src).Path
+          python -m pytest -q --noconftest -p no:cacheprovider --basetemp "$env:RUNNER_TEMP/ia-images" tests/test_similarity.py

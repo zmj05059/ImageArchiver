@@ -1,0 +1,22 @@
+name: 缺陷或实机反馈 · Bug or field report
+description: 使用脱敏数据描述可观察的结果。Describe the observed result using redacted data.
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 软件版本与运行环境 · Version and environment
+      placeholder: 2.7.2.8 · Windows 11 x64 · GUI / CLI
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 操作、预期与实测结果 · Steps, expected and actual results
+      description: 请提供复现步骤、失败阶段及错误码。Include steps, stage and error code. 请保留原件并隐去个人信息。Preserve originals and redact personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 归档与恢复验证 · Archive and restore evidence
+      description: 适用时填写文件数、总字节、实际块数、用时、峰值内存及独立恢复比对结果。Where relevant, include files, bytes, actual blocks, timings, peak RAM and independent restore comparison.

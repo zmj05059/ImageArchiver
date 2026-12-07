@@ -11,3 +11,4 @@
 | Deploy, monitor, recover or roll back | [Operations handbook](operations/index.en.md) |
 | Reproduce tests or record field results | [Verification and acceptance](verification.en.md) |
 | Contribute or publish files | [Maintainer guide](../CONTRIBUTING.en.md) · [Licensing](../LICENSING.en.md) · [Third-party notices](../THIRD_PARTY_NOTICES.en.md) |
+| Maintain the public repository or report a security concern | [Maintenance procedures](../CONTRIBUTING.en.md) · [Security policy and private reporting](../SECURITY.en.md) |

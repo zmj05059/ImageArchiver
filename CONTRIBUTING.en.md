@@ -24,6 +24,13 @@ Branch from current `main`. Keep each pull request focused on one verifiable cha
 
 `provenance/verify_source.py` checks the historical delivery baseline. Preserve earlier manifests when changing a module and record the new version separately. [Test and field evidence](docs/verification.en.md)
 
+## Maintain the public repository
+
+- **For each PR**, inspect the bilingual links, archived delivery check and Windows headless regression results under Repository checks. The inventory runs against its fixed baseline commit. Windows tests run against the proposed code. Review compatibility and any required field results before merging. [Workflow definition](.github/workflows/verify.yml)
+- **Monthly and when a security alert arrives**, review Dependabot PRs against upstream changes, Python and Windows support, and redistribution terms. Verify a new action's full commit SHA. For compression backends, read an older archive and restore a new archive built from the same fixtures. Test on a branch before merging. [Dependency update policy](.github/dependabot.yml)
+- **For the next large-image field trial**, record file count, logical bytes, block size, actual committed blocks, peak RAM and input responsiveness. Restore into a new directory and independently compare relative paths and per-file SHA-256. For a resume test, confirm at least one block has committed before cancelling. [Acceptance matrix](docs/verification.en.md)
+- **Preserve release references.** Branch from `main` for changes. Repository rules block force pushes and deletion on the default branch and updates or deletion of published `v*` and `archive-2.7.2.8` tags. Publish corrections under a new tag, linking the versions in both changelogs. Report integrity or privilege concerns using the [security policy](SECURITY.en.md).
+
 ## Release and rollback
 
 1. Update both changelogs with version, compatibility, measured coverage and remaining field checks. Verify the build environment, origin and hashes of the tools, and the distribution terms. [Build procedure](docs/build.en.md)

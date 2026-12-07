@@ -11,3 +11,4 @@
 | 执行生产操作和排错 | [运维知识库](operations/index.md) |
 | 重跑隔离测试、做现场验收 | [测试与验收](verification.md) |
 | 审查再分发范围 | [许可](../LICENSING.md) · [第三方组件](../THIRD_PARTY_NOTICES.md) |
+| 维护公开仓库或报告安全问题 | [维护与贡献](../CONTRIBUTING.md) · [安全政策与私密报告](../SECURITY.md) |

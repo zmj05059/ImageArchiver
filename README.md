@@ -4,7 +4,9 @@
 
 ImageArchiver 是一款用于 Windows x64 的无损冷归档工具，适合需要长期保存和定期验证的照片、视频与文件目录。它将输入拆成可独立校验的数据块，记录恢复所需的路径、长度和 SHA-256。归档中断后可以从已提交的块续作；取回时可以逐块解码，再将恢复目录与原件独立比对。
 
-[快速上手](docs/quickstart.md) · [构建说明](docs/build.md) · [生产运维手册](docs/operations/index.md) · [维护与贡献](CONTRIBUTING.md) · [版本日志](CHANGELOG.md)
+[快速上手](docs/quickstart.md) · [构建说明](docs/build.md) · [生产运维手册](docs/operations/index.md) · [完整文档索引](docs/index.md) · [安全报告](SECURITY.md)
+
+**获取 2.7.2.8**　[版本页与源码下载](https://github.com/zmj05059/ImageArchiver/releases/tag/v2.7.2.8)提供源码、测试、构建脚本和双语手册。要核对手上的原版 Windows ZIP，可按[交付收据](provenance/delivery-2.7.2.8.json)比对 SHA-256。需要自行生成 EXE 时，请从[Windows 构建指南](docs/build.md)开始。项目源码许可与第三方组件的分发范围列在[许可说明](LICENSING.md)中。
 
 ## 选择入口
 
@@ -19,6 +21,8 @@ ImageArchiver 是一款用于 Windows x64 的无损冷归档工具，适合需�
 ## 从源码开始
 
 在 Windows x64 普通 PowerShell 中执行。交付基线使用 Python 3.13.5 和 Tcl/Tk 8.6。
+
+以下命令复现历史依赖。2.7.2.8 锁定的 Pillow 已有严重安全告警。处理来源不明的图片时，保持「视觉相似排序」关闭。准备生产部署前请查看[依赖告警、临时措施和升级验证范围](SECURITY.md)。
 
 ```powershell
 git clone https://github.com/zmj05059/ImageArchiver.git
@@ -36,8 +40,8 @@ $py = (Resolve-Path '.\.venv\Scripts\python.exe').Path
 
 2.7.2.8 于 2026-11-22 构建，维护者于 11 月 23 日确认已收到交付，图形界面可正常打开。交付记录包含 CLI、GUI、原 Windows ZIP 的 SHA-256 和解包文件清单。原包的五文件试跑已完成归档、完整验证和恢复。大型图片的实机用时、内存占用及恢复体验等待后续反馈。[交付记录](provenance/delivery-2.7.2.8.json) · [解包清单](provenance/candidate-files.json) · [测试覆盖范围](docs/verification.md)
 
-源码、桥接代码、测试、构建工具和运维资料随仓库提供。本地基线标签为 `archive-2.7.2.8`。原 Windows ZIP 内含独立分发的第三方组件，仓库保留其校验记录。默认源码重建采用通用图标，可选传感器组件需另行取得。[许可与分发说明](LICENSING.md) · [第三方组件](THIRD_PARTY_NOTICES.md)
+源码交付基线固定在 `archive-2.7.2.8`。公开版本标签 `v2.7.2.8` 同时包含维护文档和仓库检查。默认源码重建采用通用图标，可选传感器组件需另行取得。[版本日志](CHANGELOG.md) · [第三方组件](THIRD_PARTY_NOTICES.md)
 
 ## 参与维护
 
-报告问题时请附版本、复现步骤、预期与实测结果，以及脱敏后的错误信息。提出格式或恢复流程变更时，请说明旧归档的读取结果、恢复样本的逐文件校验和回滚方式。[维护流程](CONTRIBUTING.md) · [项目沿革](docs/history.md)
+对大型图片的实机反馈，最有价值的是同一次运行的输入规模、峰值内存、耗时及恢复后的逐文件比对结果。普通问题可提交脱敏记录。可能造成数据泄露、越界恢复或权限异常的问题请走私密渠道。[提交实机反馈](https://github.com/zmj05059/ImageArchiver/issues/new/choose) · [私密安全报告](SECURITY.md) · [维护与贡献](CONTRIBUTING.md) · [项目沿革](docs/history.md)

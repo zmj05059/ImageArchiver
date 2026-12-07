@@ -25,3 +25,8 @@ tools/coretemp-background/
 *.ini
 *.pfx
 .env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
