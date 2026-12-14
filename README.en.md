@@ -6,7 +6,7 @@ ImageArchiver is a lossless cold-archive tool for Windows x64. It records relati
 
 [Quick start](docs/quickstart.en.md) · [Build from source](docs/build.en.md) · [Operations handbook](docs/operations/index.en.md) · [Documentation index](docs/index.en.md) · [Security reports](SECURITY.en.md)
 
-**Get 2.7.2.8** from the [release and source downloads](https://github.com/zmj05059/ImageArchiver/releases/tag/v2.7.2.8). The source archive includes tests, build scripts and bilingual manuals. If you have the original Windows ZIP, compare its SHA-256 with the [delivery receipt](provenance/delivery-2.7.2.8.json). To produce your own executables, follow the [Windows build guide](docs/build.en.md). See [licensing and distribution](LICENSING.en.md) for the terms covering the project and its third-party components.
+**Latest build `2.7.2.8-20261214`** extends the `2.7.2.8` baseline with the fast bit-exact `photo_lossless` JPEG preset, three explicit opt-in `recognizable_*` space-first lossy image tiers (with dual original/archived SHA-256 `FIDELITY_LEDGER.json` audit trails while keeping originals strictly read-only), one-click reuse of last-run settings and named presets, dual Visual / Detailed bottom execution views, SHA-256-verified `.zip` backups for user preferences and historical run ledgers, debounced zero-lag window resizing, and a borderless translucent **floating Performance HUD overlay** with live CPU load/temperature sparklines. The historical [2.7.2.8 release](https://github.com/zmj05059/ImageArchiver/releases/tag/v2.7.2.8) and [delivery receipt](provenance/delivery-2.7.2.8.json) remain preserved. To produce your own executables, follow the [Windows build guide](docs/build.en.md). See [licensing and distribution](LICENSING.en.md) for terms covering third-party components.
 
 ## Choose a starting point
 
@@ -34,7 +34,7 @@ $py = (Resolve-Path '.\.venv\Scripts\python.exe').Path
 & $py -m image_archiver --version
 ```
 
-The expected response is `ImageArchiver 2.7.2.8`. Before your first archive, supply the matching 7-Zip, Precomp and SREP tools, verify their hashes and configure their locations. Launch the source GUI with `& $py image_archiver_gui.py`. Archiving and restoring work independently of the optional temperature sensor. [Backend setup and first archive](docs/quickstart.en.md)
+The expected response is `ImageArchiver 2.7.2.8-20261214`. Before your first archive, supply the matching 7-Zip, Precomp and SREP tools, verify their hashes and configure their locations. Launch the source GUI with `& $py image_archiver_gui.py`. Archiving and restoring work independently of the optional temperature sensor. [Backend setup and first archive](docs/quickstart.en.md)
 
 ## What ships in 2.7.2.8
 

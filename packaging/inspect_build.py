@@ -35,10 +35,11 @@ def inspect_pe(path, version, subsystem):
         levels = [item.attrib.get("level") for xml in manifests for item in xml.iter()
                   if item.tag.split("}")[-1] == "requestedExecutionLevel"]
         check(levels == ["asInvoker"], f"Wrong execution privilege: {path.name}")
+        base_version = version.split("+")[0].split("-")[0]
         info = pe.VS_FIXEDFILEINFO[0]
         for ms, ls in ((info.FileVersionMS, info.FileVersionLS), (info.ProductVersionMS, info.ProductVersionLS)):
             actual = ".".join(map(str, (ms >> 16, ms & 65535, ls >> 16, ls & 65535)))
-            check(actual == version, f"Executable version differs: {path.name}")
+            check(actual == base_version, f"Executable version differs: {path.name}")
     finally:
         pe.close()
 
@@ -66,7 +67,8 @@ def inspect_program(path, repo, entry, other):
     check(len(pyz) == 1, f"Missing embedded module archive: {path.name}")
     frozen = binary.open_embedded_archive(pyz[0])
     names = sorted(name for name in frozen.toc if name == "image_archiver" or name.startswith("image_archiver."))
-    check({"image_archiver.cpu_monitor", "image_archiver.gui", "image_archiver.cli"} <= set(names),
+    check({"image_archiver.cpu_monitor", "image_archiver.gui", "image_archiver.cli",
+           "image_archiver.recognizable", "image_archiver.user_data"} <= set(names),
           f"Application module missing: {path.name}")
     for name in names:
         file = repo / "src" / Path(*name.split("."))

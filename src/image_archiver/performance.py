@@ -277,7 +277,7 @@ def make_preset(name: str, resources: ResourceSnapshot | None = None) -> Perform
         name = "extreme_storage"
     if name == "fast_pack":
         name = "fast"
-    if name not in {"auto", "balanced", "fast", "fast_restore", "compatible", "extreme_storage", "store_outer"}:
+    if name not in {"auto", "balanced", "fast", "fast_restore", "compatible", "extreme_storage", "store_outer", "photo_lossless"}:
         raise ImageArchiverError(f"Unknown performance preset: {name}")
     resources = _checked_resources(resources or resource_snapshot())
     available = min(resources.total_memory_mb, resources.available_memory_mb)
@@ -288,6 +288,16 @@ def make_preset(name: str, resources: ResourceSnapshot | None = None) -> Perform
     threads = min(8, max(1, resources.logical_cores - 1))
     if name == "store_outer":
         return PerformanceOptions(threads, budget, 0, 0, True, False, 2)
+    if name == "photo_lossless":
+        photo_budget = min(budget, 2048)
+        photo_threads = min(threads, 4)
+        while photo_threads > 1 and estimate_lzma2_memory_mb(4, photo_threads, 1) > photo_budget:
+            photo_threads -= 1
+        photo_fit = [value for value in DICTIONARY_SIZES_MB
+                     if value <= 16 and estimate_lzma2_memory_mb(value, photo_threads, 1) <= photo_budget]
+        if not photo_fit:
+            raise ImageArchiverError("No safe preset fits available RAM; release memory before retrying")
+        return PerformanceOptions(photo_threads, photo_budget, max(photo_fit), 1, True, False, 8)
     if name == "compatible":
         return PerformanceOptions(1, 256, 8, 7, True, False, 2)
     level = 7

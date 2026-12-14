@@ -1,0 +1,25 @@
+{
+  "version": "2.7.2.8-20261214",
+  "pep440_version": "2.7.2.8+20261214",
+  "base_version": "2.7.2.8",
+  "build_date": "2026-12-14",
+  "executables": {
+    "ImageArchiver.exe": "27F660C3FD573BFF2A2CD0CC92CE317CF2C52525876470FB8D0E2BBAC4B3D9BB",
+    "ImageArchiverGUI.exe": "E964F59A227240E4B9D63BB7DE93B9ADB46A418C2F78F58A10F34CDAC9C58CFD"
+  },
+  "zip_name": "ImageArchiver-2.7.2.8-20261214-windows-x64.zip",
+  "zip_bytes": 30190962,
+  "zip_sha256": "E5E54EA5E9CDED9871B16CFA8A5F9F3D28480340A0F3462E8827AB4207197369",
+  "verified_zip_members": 1189,
+  "application_module_count": 39,
+  "frozen_cli_smoke_passed": true,
+  "highlights": [
+    "photo_lossless fast bit-exact multi-stream JPEG preset",
+    "recognizable_hd / recognizable_standard / recognizable_extreme opt-in lossy tiers with dual-SHA-256 FIDELITY_LEDGER.json",
+    "one-click previous task & named preset reuse",
+    "dual Visual / Detailed bottom execution views",
+    "SHA-256-verified .zip user preference & historical run ledger backup/import",
+    "debounced zero-lag window resize/drag layout engine",
+    "modernized CPU telemetry with dual load/temperature sparklines and draggable borderless translucent PERF HUD overlay"
+  ]
+}

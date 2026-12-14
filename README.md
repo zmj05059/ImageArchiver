@@ -6,7 +6,7 @@ ImageArchiver 是一款用于 Windows x64 的无损冷归档工具，适合需�
 
 [快速上手](docs/quickstart.md) · [构建说明](docs/build.md) · [生产运维手册](docs/operations/index.md) · [完整文档索引](docs/index.md) · [安全报告](SECURITY.md)
 
-**获取 2.7.2.8**　[版本页与源码下载](https://github.com/zmj05059/ImageArchiver/releases/tag/v2.7.2.8)提供源码、测试、构建脚本和双语手册。要核对手上的原版 Windows ZIP，可按[交付收据](provenance/delivery-2.7.2.8.json)比对 SHA-256。需要自行生成 EXE 时，请从[Windows 构建指南](docs/build.md)开始。项目源码许可与第三方组件的分发范围列在[许可说明](LICENSING.md)中。
+**最新构建 `2.7.2.8-20261214`**　在 `2.7.2.8` 基线上新增「照片高速无损 (`photo_lossless`)」预设、显式可选的三档「高压缩可辨识 (`recognizable_*`)」缩容策略（附带原件/转换件双 SHA-256 审计账本）、历史配置与自定义预设一键复用、可视化 / 详细信息双模运行面板、用户偏好与历史关键数据校验备份包（`.zip`），以及无卡顿防抖排版引擎与带实时波形曲线的**精简悬浮 HUD 性能监视窗**。历史原版 `2.7.2.8` 可见[版本页与源码下载](https://github.com/zmj05059/ImageArchiver/releases/tag/v2.7.2.8)及[原版交付收据](provenance/delivery-2.7.2.8.json)。需要自行编译 EXE 时请从[Windows 构建指南](docs/build.md)开始。项目源码许可与第三方组件分发范围列在[许可说明](LICENSING.md)中。
 
 ## 选择入口
 
@@ -34,7 +34,7 @@ $py = (Resolve-Path '.\.venv\Scripts\python.exe').Path
 & $py -m image_archiver --version
 ```
 
-版本命令应显示 `ImageArchiver 2.7.2.8`。实际归档还需准备与工具锁匹配的 7-Zip、Precomp 和 SREP。按快速上手设置三个工具路径，再用生成样本进行第一次归档。源码图形入口为 `& $py image_archiver_gui.py`。普通归档和恢复可以在没有可选温度传感器组件的环境运行。[工具布局与哈希校验](docs/build.md) · [完整试跑命令](docs/quickstart.md)
+版本命令应显示 `ImageArchiver 2.7.2.8-20261214`。实际归档还需准备与工具锁匹配的 7-Zip、Precomp 和 SREP。按快速上手设置三个工具路径，再用生成样本进行第一次归档。源码图形入口为 `& $py image_archiver_gui.py`。普通归档和恢复可以在没有可选温度传感器组件的环境运行。[工具布局与哈希校验](docs/build.md) · [完整试跑命令](docs/quickstart.md)
 
 ## 版本与交付
 

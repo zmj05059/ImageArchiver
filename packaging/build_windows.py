@@ -76,7 +76,8 @@ def register_bundle(path: Path, name: str, expected: str, data: list, inputs: di
 
 
 def version():
-    return tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+    raw = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+    return raw.replace("+", "-")
 
 
 def main(argv=None):

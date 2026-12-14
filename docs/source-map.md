@@ -13,6 +13,7 @@
 | [cli.py](../src/image_archiver/cli.py) | `build_parser`、`main`。负责 CLI 参数、常用选项、结构化 JSON 与错误退出。 |
 | [gui.py](../src/image_archiver/gui.py) | `ImageArchiverApp` 绑定图形输入、作业线程、事件和仪表窗。定位脱离与合并时查 `_detach_monitor`、`_merge_monitor` 和 `_update_cpu_monitor`。 |
 | [gui_session.py](../src/image_archiver/gui_session.py) | `GuiSession` 处理窗口设置和按窗口的会话数据，保存结果可提供冲突与错误信息。 |
+| [user_data.py](../src/image_archiver/user_data.py) | 自定义一键预设、历史运行关键数据账本，以及带 `backup-manifest.json` 逐文件 SHA-256 校验的 `.zip` 备份导出与合并导入。 |
 | [cache_dialog.py](../src/image_archiver/cache_dialog.py) | `CacheDirectoryDialog` 提供缓存池次序编辑、路径归一化和卷提示。 |
 | [help_text.py](../src/image_archiver/help_text.py) | GUI 参数解释。涉及格式或恢复语义的改动同时核对命令行帮助。 |
 | [archive_api.py](../src/image_archiver/archive_api.py) | `pack_archive`、`verify_archive`、`restore_archive` 是共用入口，声明读写范围，选择分块或兼容引擎。 |
@@ -26,6 +27,7 @@
 | 文件 | 代码注解 |
 | --- | --- |
 | [chunked.py](../src/image_archiver/chunked.py) | `pack_blocks`、`restore_blocks` 负责 .iar 分块、逆向验证、落盘和发布。恢复段只有回读 SHA 通过才复用。 |
+| [recognizable.py](../src/image_archiver/recognizable.py) | 显式可选的 `recognizable_*` 高压缩可辨识图像暂存转换（WebP / AVIF），保证原件 100% 只读并生成双 SHA-256 审计账本。 |
 | [pipeline.py](../src/image_archiver/pipeline.py) | 原单体兼容链，含 `scan_source`、`verify_source_snapshot`、`compare_tree` 等复用环节。 |
 | [manifest.py](../src/image_archiver/manifest.py) | `Manifest` 与条目、流记录管理 SQLite schema。兼容修改优先考虑旧包可读和可校验。 |
 | [volumes.py](../src/image_archiver/volumes.py) | 旧单体分卷构建、完整成员与编号检查、重组。描述符绑定每卷内容。 |

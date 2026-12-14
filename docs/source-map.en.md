@@ -13,6 +13,7 @@ The delivered application files retain their original bytes. Use this map to tra
 | [cli.py](../src/image_archiver/cli.py) | build_parser and main define arguments, JSON output and exit behavior. |
 | [gui.py](../src/image_archiver/gui.py) | ImageArchiverApp connects input, worker threads, events and monitoring. Follow _detach_monitor, _merge_monitor and _update_cpu_monitor. |
 | [gui_session.py](../src/image_archiver/gui_session.py) | GuiSession manages per-window settings, session data and save conflicts. |
+| [user_data.py](../src/image_archiver/user_data.py) | Named one-click presets, historical run ledger, and SHA-256-verified `.zip` export/import backups (`backup-manifest.json`). |
 | [cache_dialog.py](../src/image_archiver/cache_dialog.py) | CacheDirectoryDialog orders cache roots, normalizes paths and shows volume hints. |
 | [help_text.py](../src/image_archiver/help_text.py) | Explanations of GUI settings. Cross-check CLI help when format or restore semantics change. |
 | [archive_api.py](../src/image_archiver/archive_api.py) | Shared pack_archive, verify_archive and restore_archive entry points declare access and select the engine. |
@@ -26,6 +27,7 @@ The delivered application files retain their original bytes. Use this map to tra
 | File | Role and maintenance notes |
 | --- | --- |
 | [chunked.py](../src/image_archiver/chunked.py) | pack_blocks and restore_blocks encode, reverse-verify, sync and publish .iar blocks. Restore reuses a segment after rechecking its SHA. |
+| [recognizable.py](../src/image_archiver/recognizable.py) | Explicit opt-in `recognizable_*` space-first WebP/AVIF staging while keeping original source media read-only and recording dual SHA-256 ledgers. |
 | [pipeline.py](../src/image_archiver/pipeline.py) | Monolithic compatibility pipeline and shared scan_source, verify_source_snapshot and compare_tree helpers. |
 | [manifest.py](../src/image_archiver/manifest.py) | Manifest, entry and stream records define the SQLite schema. Preserve old archive readability on changes. |
 | [volumes.py](../src/image_archiver/volumes.py) | Build, validate, number and reassemble legacy volumes using the descriptor to bind each part. |

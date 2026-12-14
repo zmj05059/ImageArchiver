@@ -33,7 +33,7 @@ SHARED_PREFERENCE_KEYS = frozenset({
     "chunk_size", "archive_mode", "similarity_order", "block_workers",
     "metadata_policy", "restore_metadata_policy", "media_policy",
     "monitor_enabled", "zone", "full_verify", "keep_work", "solid",
-    "precomp_intense", "restore_ads", "restore_acl",
+    "precomp_intense", "restore_ads", "restore_acl", "footer_view_mode",
 })
 
 _MAX_SETTINGS_BYTES = 1024 * 1024

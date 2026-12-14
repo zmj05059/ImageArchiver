@@ -27,6 +27,7 @@ from .ntfs import is_reparse_point, set_file_attributes, write_named_stream
 from .operation import OperationCancelled, OperationContext, ensure_context
 from .paths import normalize_user_path
 from .performance import PerformanceOptions, resource_snapshot
+from .recognizable import FIDELITY_PROFILES, prepare_recognizable_source, validate_fidelity_mode
 from .resource_mode import ResourceModeController, validate_resource_mode
 from .pipeline import (scan_source, verify_source_snapshot, _apply_manifest_metadata,
                        _validate_relative_manifest_path, compare_tree, _inject_failure, validate_manifest_streams)
@@ -338,7 +339,8 @@ def _decode_part(chain, part: Path, record: dict, work: Path, journal: Manifest,
 
 def _encode_block(chain, source: Path, rows: list[dict], work: Path, manifest: Manifest,
                   performance: PerformanceOptions, context: OperationContext, block_id: int,
-                  part_limit: int = 0, media_policy: str = "mixed") -> tuple[Path, dict]:
+                  part_limit: int = 0, media_policy: str = "mixed",
+                  fidelity_mode: str = "lossless") -> tuple[Path, dict]:
     runner = ProcessRunner(manifest, work, context=context)
     prefix = f"block{block_id:08d}_"
     tar, pcf, srep, archive = (work / name for name in ("payload.tar", "payload.pcf", "payload.srep", "block.7z"))
@@ -351,7 +353,15 @@ def _encode_block(chain, source: Path, rows: list[dict], work: Path, manifest: M
         ceiling = min(ceiling, part_limit)
     video_only = media_policy == "separate" and bool(rows) and all(_media_group(row["path"]) == 1 for row in rows)
     try:
-        if video_only:
+        if fidelity_mode != "lossless":
+            fast_args = ["-t7z", "-mx=0"] if performance.compression_level == 0 else [
+                "-t7z", "-mx=1", "-m0=LZMA2", "-md=16m", "-ms=on",
+                *([f"-mmt={performance.cpu_threads}"] if performance.cpu_threads else []),
+            ]
+            record = {"recipe": "tar-7z", "tar": tar_record, "fidelity_mode": fidelity_mode}
+            archive_stage = _run(runner, prefix + "recognizable_7z", chain.seven_zip.path,
+                 ["a", *fast_args, archive.name, tar.name], work, tar, archive, ceiling)
+        elif video_only:
             # Existing format-2 recipe: preserve original container, bitstream,
             # metadata and all bytes; never equate visually lossless with lossless.
             record = {"recipe": "tar-7z", "tar": tar_record, "media_routing": "video-extension-lossless"}
@@ -448,7 +458,7 @@ def _write_bundle_report(staging: Path, manifest: Manifest, context: OperationCo
 def _clean_delivery_partials(staging: Path, context: OperationContext) -> None:
     for directory in (staging, staging / "parts"):
         for path in directory.iterdir():
-            if re.fullmatch(r"(?:\d{8}\.7z|manifest|catalog-report)\.partial-[0-9a-f]{32}", path.name):
+            if re.fullmatch(r"(?:\d{8}\.7z|manifest|catalog-report|fidelity-ledger)\.partial-[0-9a-f]{32}", path.name):
                 if path.is_dir() or is_reparse_point(path.stat(follow_symlinks=False)):
                     raise UnsafePathError("Unexpected directory/reparse point in temporary delivery")
                 context.check_cancelled()
@@ -547,7 +557,8 @@ def _pack_parallel(*, blocks, roots, output, staging, job, config, manifest, opt
         def encode(item, child):
             block, work, private, rows = item
             return _encode_block(toolchain, source, rows, work, private, performance, child,
-                                 block["id"], options.volume_size_bytes, getattr(options, "media_policy", "mixed"))
+                                 block["id"], options.volume_size_bytes, getattr(options, "media_policy", "mixed"),
+                                 getattr(options, "fidelity_mode", "lossless"))
 
         with ordered_batch(items, encode, context) as results:
             for (block, work, private, rows), (encoded, record) in results:
@@ -626,6 +637,7 @@ def pack_blocks(*, toolchain, source=None, output=None, work_root=None, options=
     config["known_cache_roots"] = known_roots
     allowed_roots = [Path(p) for p in known_roots]
     performance = options.performance()
+    fidelity_mode = validate_fidelity_mode(getattr(options, "fidelity_mode", "lossless"))
     mode = validate_resource_mode(getattr(options, "resource_mode", "balanced"))
     context.resource_mode = mode
     requested = getattr(options, "block_workers", 1)
@@ -652,25 +664,48 @@ def pack_blocks(*, toolchain, source=None, output=None, work_root=None, options=
                     record = json.loads(block["record_json"])
                     _check_file(root / "parts" / _part_name(block["id"]), record["archive"], context)
                 return _result(root, sealed, descriptor)
+            content_source = source
+            fidelity_summary = None
+            recog_root = job / "recognizable-source"
+            recog_summary_file = job / "recognizable-summary.json"
+            recog_ledger_file = job / "recognizable-ledger.json"
+            if fidelity_mode != "lossless":
+                if recog_summary_file.is_file() and recog_root.is_dir():
+                    fidelity_summary = _small_json(recog_summary_file)
+                else:
+                    if recog_root.exists():
+                        _cleanup_tree(recog_root, job, context)
+                    recog_workers = max(2, min(8, (os.cpu_count() or 4)))
+                    recog_data = prepare_recognizable_source(
+                        source, recog_root, fidelity_mode, context, max_workers=recog_workers
+                    )
+                    fidelity_summary = recog_data["summary"]
+                    atomic_write_json(recog_ledger_file, recog_data)
+                    atomic_write_json(recog_summary_file, fidelity_summary)
+                content_source = recog_root
             if not manifest.path.exists():
                 manifest.create(archive_id=config["id"], root_name=source.name, options=asdict(options))
                 manifest.set_info("archive_format", FORMAT)
                 manifest.set_info("archive_format_version", str(FORMAT_VERSION))
+                manifest.set_info("fidelity_mode", fidelity_mode)
+                if fidelity_summary is not None:
+                    manifest.set_info("fidelity_summary_json", json.dumps(fidelity_summary, ensure_ascii=False))
                 manifest.replace_tools(toolchain.manifest_records(seven_zip_args=performance.seven_zip_args(),
                     precomp_args=performance.precomp_args(), srep_args=performance.srep_args()))
             expected = {r["name"]: r["sha256"] for r in manifest.tools()}
             if any(expected.get(r["name"]) != r["sha256"] for r in toolchain.manifest_records()):
                 raise IntegrityError("Resume backend hashes differ from the recorded toolchain")
             if manifest.stage("scan") is None or manifest.stage("scan")["status"] != "completed":
-                scan_source(source, manifest, ntfs_metadata=options.ntfs_metadata,
-                            include_zone_identifier=options.include_zone_identifier, context=context, max_stream_bytes_total=128*MIB)
+                scan_source(content_source, manifest, ntfs_metadata="none" if fidelity_mode != "lossless" else options.ntfs_metadata,
+                            include_zone_identifier=False if fidelity_mode != "lossless" else options.include_zone_identifier,
+                            context=context, max_stream_bytes_total=128*MIB)
             if "parent_catalog_json" not in manifest.info() and getattr(options, "metadata_policy", "basic") != "minimal":
                 capture_parent_catalog(manifest, source, excluded=[*roots, output, staging], context=context)
             _validate_path_index(manifest)
             if manifest.info().get("block_index_complete") != "true":
-                _make_segments(source, manifest, options.chunk_size_bytes, options.similarity_order, context,
+                _make_segments(content_source, manifest, options.chunk_size_bytes, options.similarity_order, context,
                                getattr(options, "media_policy", "mixed"))
-            verify_source_snapshot(source, manifest, context)
+            verify_source_snapshot(content_source, manifest, context)
             attempts_file = job / "attempts.json"
             attempts = _small_json(attempts_file).get("paths", []) if attempts_file.exists() else []
             for value in attempts:
@@ -706,7 +741,7 @@ def pack_blocks(*, toolchain, source=None, output=None, work_root=None, options=
             if workers > 1 or controller is not None:
                 _pack_parallel(blocks=blocks, roots=roots, output=output, staging=staging, job=job, config=config,
                                manifest=manifest, options=options, performance=performance, workers=workers,
-                               toolchain=toolchain, source=source, summary=summary, attempts_file=attempts_file,
+                               toolchain=toolchain, source=content_source, summary=summary, attempts_file=attempts_file,
                                allowed_roots=allowed_roots, context=context, controller=controller)
             for block in blocks if workers == 1 and controller is None else []:
                 context.check_cancelled()
@@ -730,9 +765,9 @@ def pack_blocks(*, toolchain, source=None, output=None, work_root=None, options=
                     started = time.monotonic()
                     context.emit("stage_started", f"处理第 {block['id']}/{len(blocks)} 块 · 缓存 {root}", stage="block")
                     try:
-                        encoded, record = _encode_block(toolchain, source, _rows(manifest, "segments", block["id"]),
+                        encoded, record = _encode_block(toolchain, content_source, _rows(manifest, "segments", block["id"]),
                                                          work, manifest, performance, context, block["id"], options.volume_size_bytes,
-                                                         getattr(options, "media_policy", "mixed"))
+                                                         getattr(options, "media_policy", "mixed"), fidelity_mode)
                         if shutil.disk_usage(staging).free < encoded.stat().st_size + RESERVE:
                             raise ImageArchiverError("Delivery volume has insufficient headroom; completed blocks are preserved")
                         if any(is_reparse_point(p.stat(follow_symlinks=False)) for p in (staging, staging / "parts")):
@@ -772,7 +807,7 @@ def pack_blocks(*, toolchain, source=None, output=None, work_root=None, options=
                              completed_bytes=completed_bytes, total_bytes=summary["bytes"], eta_seconds=eta,
                              eta_note="按本次已完成块吞吐估算；不同格式/内容差异可能很大")
                 _inject_failure("block_committed")
-            verify_source_snapshot(source, manifest, context)
+            verify_source_snapshot(content_source, manifest, context)
             manifest.set_info("archive_status", "verified")
             manifest.set_info("full_verify", True)
             manifest.finalize_for_embedding()
@@ -781,11 +816,27 @@ def pack_blocks(*, toolchain, source=None, output=None, work_root=None, options=
             new_manifest = staging / ("manifest.partial-" + uuid.uuid4().hex)
             copy_file_fsynced(manifest.path, new_manifest, cancel_check=context.check_cancelled, exclusive=True)
             os.replace(new_manifest, staging / "manifest.sqlite")
+            if fidelity_mode != "lossless" and recog_ledger_file.is_file():
+                ledger_partial = staging / ("fidelity-ledger.partial-" + uuid.uuid4().hex)
+                copy_file_fsynced(recog_ledger_file, ledger_partial, cancel_check=context.check_cancelled, exclusive=True)
+                os.replace(ledger_partial, staging / "FIDELITY_LEDGER.json")
             _write_bundle_report(staging, manifest, context)
             descriptor = {"format": FORMAT, "version": FORMAT_VERSION, "archive_id": config["id"],
                           "manifest": _hash_record(staging / "manifest.sqlite", context), "blocks": len(blocks),
                           "full_verify": True, "source_bytes": summary["bytes"]}
+            if fidelity_mode != "lossless":
+                descriptor["fidelity_mode"] = fidelity_mode
+                descriptor["lossless"] = False
+                if fidelity_summary is not None:
+                    descriptor["original_source_bytes"] = fidelity_summary.get("original_bytes", summary["bytes"])
+            recovery_note = (
+                f"NOTE: Explicit lossy recognizable mode ({fidelity_mode}). Restored images preserve recognizable "
+                "visual details and readable text at reduced size; original files were left untouched on source media. "
+                "See FIDELITY_LEDGER.json for original-to-archived SHA-256 audit records.\n"
+                if fidelity_mode != "lossless" else ""
+            )
             atomic_write_text(staging / "RECOVERY.txt", "ImageArchiver format 2 recovery set\nKeep this entire directory together.\n"
+                              + recovery_note +
                               "Open archive.json with ImageArchiver 1.4.1 or later to verify/restore.\n"
                               "manifest.sqlite maps immutable parts to original filenames, SHA-256, metadata and empty directories.\n"
                               "Each part: 7-Zip -> SREP -d -> Precomp -r -> internal segment TAR (or recorded raw TAR fallback).\n"
@@ -796,6 +847,8 @@ def pack_blocks(*, toolchain, source=None, output=None, work_root=None, options=
             context.check_cancelled()
             os.rename(staging, output)  # Same-volume atomic publication, never replace an existing delivery.
             _inject_failure("bundle_published")
+            if fidelity_mode != "lossless" and recog_root.exists():
+                _cleanup_tree(recog_root, job, context)
             result = _result(output, Manifest(output / "manifest.sqlite"), descriptor)
             atomic_write_json(job / "completed.json", result)
             context.emit("operation_completed", "全部块已还原校验并完成交付；源文件未删除", result=result)
@@ -808,10 +861,17 @@ def pack_blocks(*, toolchain, source=None, output=None, work_root=None, options=
 
 
 def _result(root: Path, manifest: Manifest, descriptor: dict) -> dict:
-    return {"archive": str(root / INDEX), "bundle": str(root), "sha256": sha256_file(root / INDEX),
-            "bytes": sum(p.stat().st_size for p in root.rglob("*") if p.is_file()),
-            "full_verify": True, "blocks": descriptor["blocks"], "source_summary": manifest.entry_summary(),
-            "container_method": "; ".join(sorted({json.loads(b["record_json"]).get("container_method", "unavailable") for b in _rows(manifest, "blocks")}))}
+    info = manifest.info()
+    res = {"archive": str(root / INDEX), "bundle": str(root), "sha256": sha256_file(root / INDEX),
+           "bytes": sum(p.stat().st_size for p in root.rglob("*") if p.is_file()),
+           "full_verify": True, "blocks": descriptor["blocks"], "source_summary": manifest.entry_summary(),
+           "container_method": "; ".join(sorted({json.loads(b["record_json"]).get("container_method", "unavailable") for b in _rows(manifest, "blocks")}))}
+    fidelity = info.get("fidelity_mode", "lossless")
+    if fidelity != "lossless":
+        res["fidelity_mode"] = fidelity
+        if "fidelity_summary_json" in info:
+            res["fidelity_summary"] = json.loads(info["fidelity_summary_json"])
+    return res
 
 
 def _open_bundle(value: Path, context: OperationContext) -> tuple[Path, Manifest, dict]:

@@ -12,6 +12,7 @@ from . import __version__
 from .errors import ImageArchiverError
 from .operation import OperationContext
 from .performance import DICTIONARY_SIZES_MB, PerformanceOptions, SREP_ACCELERATORS, make_preset, parse_size
+from .recognizable import FIDELITY_PROFILES
 from .paths import normalize_user_path, resolve_archive_output
 from .archive_api import (
     PackOptions,
@@ -82,6 +83,8 @@ def build_parser() -> argparse.ArgumentParser:
     _add_resource_options(pack)
     pack.add_argument("--metadata-policy", choices=["basic", "minimal"], default="basic", help="Minimal skips auxiliary catalogue and restored filesystem metadata; bytes, filenames and SHA-256 remain mandatory")
     pack.add_argument("--media-policy", choices=["mixed", "separate"], default="mixed", help="Separate routes video bytes to independent TAR/7z blocks; no video transcoding or image re-encoding")
+    pack.add_argument("--fidelity-mode", choices=list(FIDELITY_PROFILES), default="lossless",
+                      help="Default lossless preserves exact bytes; recognizable_* explicitly transcodes raster images into space-saving WebP/AVIF copies while leaving originals untouched")
     pack.add_argument("--plan", action="store_true", help="Forecast block-mode space without packing")
     pack.add_argument(
         "--volume-size",
@@ -118,6 +121,13 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark.add_argument("source", type=Path)
     benchmark.add_argument("output_dir", type=Path)
     _add_pack_performance_options(benchmark)
+
+    user_backup = subparsers.add_parser("user-backup", help="Export, verify, or import user preferences, presets and run history")
+    user_backup.add_argument("backup_action", choices=["export", "verify", "import"])
+    user_backup.add_argument("backup_file", type=Path, help="Target or source .zip backup package")
+    user_backup.add_argument("--data-dir", type=Path, help="Override user settings directory (defaults to LOCALAPPDATA/ImageArchiver)")
+    user_backup.add_argument("--replace", action="store_true", help="Replace existing history/presets instead of merging on import")
+    user_backup.add_argument("--json", action="store_true", help="Print machine-readable JSON")
     return parser
 
 
@@ -220,7 +230,7 @@ def _block_workers_from_args(args: argparse.Namespace) -> int:
 
 
 def _add_pack_performance_options(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--preset", choices=["auto", "extreme_storage", "fast", "fast_restore", "compatible", "store_outer", "custom"], default="auto", help="Hardware-aware starting point; store_outer retains preprocessing and integrity checks but stores the final payload")
+    parser.add_argument("--preset", choices=["auto", "photo_lossless", "extreme_storage", "fast", "fast_restore", "compatible", "store_outer", "custom"], default="auto", help="Hardware-aware starting point; photo_lossless accelerates bit-exact JPEG archiving; store_outer retains preprocessing but stores the outer payload")
     parser.add_argument("--cpu-threads", type=int, default=None, help="7-Zip CPU threads (0=automatic)")
     parser.add_argument("--memory-budget-mb", type=int, default=None, help="Memory policy in MiB, not a hard cap (0=automatic)")
     parser.add_argument(
@@ -294,6 +304,19 @@ def _work_for(args: argparse.Namespace, anchor: Path, *, benchmark: bool = False
 def _run(args: argparse.Namespace) -> dict[str, Any]:
     if args.command == "hardware-status":
         return _hardware_status(args)
+    if args.command == "user-backup":
+        import os
+        from .user_data import export_user_backup, import_user_backup, verify_user_backup
+        data_dir = (
+            normalize_user_path(args.data_dir)
+            if args.data_dir
+            else Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData/Local")) / "ImageArchiver"
+        )
+        if args.backup_action == "export":
+            return export_user_backup(data_dir, normalize_user_path(args.backup_file))
+        if args.backup_action == "verify":
+            return verify_user_backup(normalize_user_path(args.backup_file))
+        return import_user_backup(data_dir, normalize_user_path(args.backup_file), merge=not args.replace)
     chain = _toolchain(args)
     context = OperationContext(echo=not args.json)
     if args.command == "pack":
@@ -335,6 +358,7 @@ def _run(args: argparse.Namespace) -> dict[str, Any]:
                 resource_mode=args.resource_mode,
                 metadata_policy=args.metadata_policy,
                 media_policy=args.media_policy,
+                fidelity_mode=getattr(args, "fidelity_mode", "lossless"),
             ),
             resume_job=args.resume_job,
             context=context,
@@ -390,7 +414,7 @@ def main(argv: list[str] | None = None) -> int:
     if argv == ["--similarity-worker"]:
         from .similarity import worker_main
         return worker_main()
-    commands = {"pack", "verify", "restore", "inspect", "benchmark", "gui", "hardware-status"}
+    commands = {"pack", "verify", "restore", "inspect", "benchmark", "gui", "hardware-status", "user-backup"}
     if len(argv) >= 2 and not argv[0].startswith("-") and argv[0] not in commands:
         argv.insert(0, "pack")
     if argv and argv[0] == "gui":

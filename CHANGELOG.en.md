@@ -2,6 +2,13 @@
 
 [简体中文](CHANGELOG.md) · **English**
 
+## December 14, 2026 · Build 2.7.2.8-20261214 — Field-verified compression & modern UI/HUD upgrade
+
+- **32.6 GB real-photo verification & `photo_lossless` preset**: Evaluated a 6,453-file 12MP multi-stream JPEG run (35,069,473,197 B → 26,877,822,599 B, 23.36% bit-exact lossless saving); added `photo_lossless` to retain ~22.8%+ byte-exact JPEG savings while lowering per-worker memory below 256 MiB to unlock full multi-block parallelism.
+- **Explicit opt-in recognizable lossy archiving (`recognizable_*`)**: Added three space-first tiers (`WebP 1920px`, `WebP 1600px`, `AVIF 1280px`, ~97.5%–99.4% size reduction with legible UI/map text) for block archives; originals remain strictly read-only and `.iar` bundles record an auditable dual-SHA-256 `FIDELITY_LEDGER.json`.
+- **One-click preset/history reuse, dual Visual/Detailed execution views & verified user-data backups**: Added one-click reuse of previous task configs and named presets, a 5-stage visual pipeline dashboard paired with a detailed command/stdout console, and SHA-256-verified `.zip` export/import for preferences, presets and run history (`user-backup`).
+- **Zero-lag debounced layout & floating Performance HUD monitor**: Eliminated window-drag/resize reflow lag via size-delta guards, 40 ms debounced relayout and batched log writes; upgraded CPU telemetry with inline graphical meters, dual load/temperature sparklines and a draggable translucent borderless **PERF HUD** overlay mode.
+
 ## December 7, 2026 · Public source archive for 2.7.2.8
 
 The public repository provides versioned source, build tools, bilingual operations manuals and delivery receipts. Repository updates add private vulnerability reporting, dependency update review, branch and release-tag protection, documentation checks and Windows headless regressions. Application sources match the November delivery. [Security policy](SECURITY.en.md) · [Maintainer guide](CONTRIBUTING.en.md)

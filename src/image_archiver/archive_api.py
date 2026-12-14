@@ -10,6 +10,7 @@ from . import pipeline as legacy
 from . import chunked
 from .errors import ImageArchiverError
 from .paths import normalize_user_path
+from .recognizable import validate_fidelity_mode
 from .resource_mode import validate_resource_mode
 from .storage import MIB
 from .errors import UnsafePathError
@@ -83,6 +84,7 @@ class ArchiveOptions(legacy.PackOptions):
     metadata_policy: str = "basic"
     media_policy: str = "mixed"
     resource_mode: str = "balanced"
+    fidelity_mode: str = "lossless"
 
 
 def validate_block_workers(value: int) -> int:
@@ -106,6 +108,9 @@ def _pack_archive_impl(*, toolchain, source=None, output=None, work_root=None, o
     options = options or ArchiveOptions()
     validate_block_workers(options.block_workers)
     validate_resource_mode(options.resource_mode)
+    validate_fidelity_mode(options.fidelity_mode)
+    if options.archive_mode == "legacy" and options.fidelity_mode != "lossless":
+        raise ImageArchiverError("Recognizable lossy mode requires block format (.iar); legacy archives only support lossless mode")
     if options.archive_mode == "legacy" and options.resource_mode != "balanced":
         raise ImageArchiverError("Extreme resource mode requires block format; use balanced mode for legacy archives")
     if options.metadata_policy not in {"basic", "minimal"}:
